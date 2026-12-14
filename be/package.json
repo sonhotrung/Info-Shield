@@ -1,0 +1,11 @@
+{
+  "name": "info-shield-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend API cho nền tảng phòng chống tin giả Info Shield",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}
