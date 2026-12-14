@@ -10,7 +10,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Info Shield | Kiểm chứng sự thật – Bảo vệ niềm tin số",
+  title: "Info Shield | Bảo vệ niềm tin bằng sự thật",
   description:
     "Info Shield - Nền tảng cộng đồng chia sẻ thông tin chính xác, kiểm chứng tin tức bằng AI và nâng cao kỹ năng phòng chống tin giả cho sinh viên.",
 };

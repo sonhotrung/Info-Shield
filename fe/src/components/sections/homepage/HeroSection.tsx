@@ -30,7 +30,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-base sm:text-lg font-bold text-brand-teal mb-3">
-            “We build trust through truth – Kiểm chứng sự thật, lan tỏa tri thức lành mạnh.”
+            “Bảo vệ niềm tin bằng sự thật.”
           </p>
 
           <p className="text-slate-600 text-base leading-relaxed mb-7">
