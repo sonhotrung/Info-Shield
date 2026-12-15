@@ -120,7 +120,7 @@ export default function NewsSection() {
   const [selectedNews, setSelectedNews] = useState<NewsArticle | null>(null);
 
   return (
-    <section id="news" className="py-16 md:py-20 bg-white border-t border-slate-200">
+    <section id="news" className="py-16 md:py-20 bg-brand-bg border-t border-brand-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy">
@@ -135,7 +135,7 @@ export default function NewsSection() {
           <div className="lg:col-span-8 space-y-6">
             <article
               onClick={() => setSelectedNews(FEATURED_NEWS)}
-              className="group cursor-pointer bg-slate-50 border border-slate-200 p-5 sm:p-6 hover:border-brand-primary transition grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
+              className="group cursor-pointer bg-white border border-brand-line p-5 sm:p-6 hover:border-brand-primary transition grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
             >
               <div className="md:col-span-5 flex flex-col justify-between h-full">
                 <div>
@@ -221,7 +221,7 @@ export default function NewsSection() {
           </div>
           <Link
             href="/news"
-            className="shrink-0 px-6 py-3 text-sm font-bold text-white bg-brand-navy hover:bg-brand-primary transition"
+            className="brand-button shrink-0"
           >
             Đọc nhiều tin tức nóng khác →
           </Link>
@@ -249,7 +249,7 @@ export default function NewsSection() {
               <Link
                 href="/news"
                 onClick={() => setSelectedNews(null)}
-                className="px-5 py-2.5 text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 transition"
+                className="brand-button"
               >
                 Tới trang Tin tức
               </Link>

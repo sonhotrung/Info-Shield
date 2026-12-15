@@ -95,7 +95,7 @@ export default function CheckAiSection() {
                     key={sample.label}
                     type="button"
                     onClick={() => setInputText(sample.text)}
-                    className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-brand-navy hover:border-brand-primary hover:text-brand-primary hover:bg-blue-50 transition"
+                    className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-brand-navy hover:border-brand-primary hover:text-brand-primary hover:bg-brand-rose transition"
                   >
                     {sample.label}
                   </button>
@@ -119,7 +119,7 @@ export default function CheckAiSection() {
             />
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-md hover:opacity-95 transition"
+              className="w-full py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-brand-primary shadow-md hover:opacity-95 transition"
             >
               Phân tích độ tin cậy
             </button>

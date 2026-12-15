@@ -27,7 +27,7 @@ const TESTIMONIALS = [
 
 export default function TestimonialsSection() {
   return (
-    <section id="testimonials" className="py-16 md:py-20 bg-white border-t border-slate-200">
+    <section id="testimonials" className="py-16 md:py-20 bg-brand-bg border-t border-brand-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
@@ -47,7 +47,7 @@ export default function TestimonialsSection() {
           {TESTIMONIALS.map((item) => (
             <article
               key={item.name}
-              className="bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between"
+              className="bg-slate-50 border border-brand-line p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="text-amber-500 text-base tracking-widest mb-3" aria-label="Đánh giá 5 trên 5 sao">

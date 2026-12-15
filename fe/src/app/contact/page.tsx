@@ -7,7 +7,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen flex flex-col">
       <Navbar />
-      <div className="flex-grow pt-20">
+      <div className="flex-grow">
         <ContactSection />
       </div>
       <Footer />

@@ -47,28 +47,28 @@ export default function ParticipateSection() {
   };
 
   return (
-    <section id="participate" className="py-16 md:py-20 bg-slate-50 border-t border-slate-200">
+    <section id="participate" className="py-16 md:py-20 bg-brand-primary text-brand-navy">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-brand-navy">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
             Gửi phản ánh và đăng ký tham gia
           </h2>
-          <p className="mt-3 text-slate-600">
+          <p className="mt-3 text-white/95">
             Chọn mục bên dưới để đăng ký tham gia hoạt động cùng Info Shield hoặc gửi tin nghi vấn cần kiểm chứng.
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="grid grid-cols-2 border border-slate-300 bg-white mb-6" role="tablist">
+        <div className="grid grid-cols-2 gap-1.5 mb-6" role="tablist">
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "register"}
             onClick={() => setActiveTab("register")}
-            className={`py-3.5 px-4 text-sm font-bold transition ${
+            className={`min-h-12 rounded-sm border border-brand-blush px-3 py-2 text-sm font-bold transition-colors ${
               activeTab === "register"
-                ? "bg-brand-navy text-white"
-                : "bg-white text-slate-600 hover:bg-slate-50"
+                ? "bg-brand-blush text-brand-navy"
+                : "bg-transparent text-white hover:bg-brand-strong"
             }`}
           >
             Đăng ký tham gia hoạt động
@@ -78,10 +78,10 @@ export default function ParticipateSection() {
             role="tab"
             aria-selected={activeTab === "report"}
             onClick={() => setActiveTab("report")}
-            className={`py-3.5 px-4 text-sm font-bold transition border-l border-slate-300 ${
+            className={`min-h-12 rounded-sm border border-brand-blush px-3 py-2 text-sm font-bold transition-colors ${
               activeTab === "report"
-                ? "bg-brand-danger text-white"
-                : "bg-white text-slate-600 hover:bg-slate-50"
+                ? "bg-brand-blush text-brand-navy"
+                : "bg-transparent text-white hover:bg-brand-strong"
             }`}
           >
             Phản ánh tin giả, tin xấu độc
@@ -191,7 +191,7 @@ export default function ParticipateSection() {
 
               <button
                 type="submit"
-                className="w-full py-3 text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 transition"
+                className="brand-button w-full sm:w-auto"
               >
                 Gửi đăng ký tham gia
               </button>
@@ -291,7 +291,7 @@ export default function ParticipateSection() {
 
               <button
                 type="submit"
-                className="w-full py-3 text-sm font-bold text-white bg-brand-danger hover:bg-red-700 transition"
+                className="brand-button w-full sm:w-auto"
               >
                 Gửi phản ánh kiểm chứng
               </button>
