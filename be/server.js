@@ -1,8 +1,6 @@
 const http = require("http");
 
-const PORT = process.env.PORT || 5000;
-
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Access-Control-Allow-Origin", "*");
 
@@ -20,8 +18,13 @@ const server = http.createServer((req, res) => {
 
   res.writeHead(404);
   res.end(JSON.stringify({ error: "Endpoint not found" }));
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`Info Shield Backend running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  const port = process.env.PORT || 5000;
+  http.createServer(handleRequest).listen(port, () => {
+    console.log(`Info Shield Backend running on http://localhost:${port}`);
+  });
+}
+
+module.exports = handleRequest;

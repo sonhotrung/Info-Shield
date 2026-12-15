@@ -1,0 +1,51 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    name: Deploy ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: frontend
+            directory: fe
+            project_variable: VERCEL_FRONTEND_PROJECT_ID
+            token_secret: VERCEL_FRONTEND_TOKEN
+          - name: backend
+            directory: be
+            project_variable: VERCEL_BACKEND_PROJECT_ID
+            token_secret: VERCEL_BACKEND_TOKEN
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69.2.0
+      - name: Deploy production
+        working-directory: ${{ matrix.directory }}
+        env:
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars[matrix.project_variable] }}
+          VERCEL_TOKEN: ${{ secrets[matrix.token_secret] }}
+        run: |
+          : "${VERCEL_ORG_ID:?Set the VERCEL_ORG_ID repository variable}"
+          : "${VERCEL_PROJECT_ID:?Set the Vercel project ID repository variable for this app}"
+          : "${VERCEL_TOKEN:?Set the Vercel token repository secret for this app}"
+          vercel deploy --prod --yes --token "$VERCEL_TOKEN"
