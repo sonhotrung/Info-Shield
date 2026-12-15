@@ -3,17 +3,15 @@ import Link from "next/link";
 
 export default function Brand({ onDark = false }: { onDark?: boolean }) {
   return (
-    <Link href="/" className="inline-flex w-fit items-center gap-2 font-extrabold tracking-tight" aria-label="Info Shield Trang chủ">
+    <Link href="/" className="inline-flex min-w-0 items-center" aria-label="INFO SHIELD Trang chủ">
       <Image
-        src="/img/info-shield-mark.png"
+        src={onDark ? "/img/info-shield-logo-dark.png" : "/img/info-shield-logo-light.png"}
         alt=""
-        width={40}
-        height={40}
-        className={onDark ? "rounded-md bg-brand-blush p-1" : undefined}
+        width={1024}
+        height={256}
+        unoptimized
+        className={onDark ? "h-auto w-44" : "h-auto w-28 min-[360px]:w-36 sm:w-40 lg:w-44"}
       />
-      <span className={onDark ? "text-white" : "text-brand-navy"}>
-        INFO <span className={onDark ? "text-brand-blush" : "text-brand-primary"}>SHIELD</span>
-      </span>
     </Link>
   );
 }
