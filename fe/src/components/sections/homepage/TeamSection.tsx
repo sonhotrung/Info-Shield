@@ -47,7 +47,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export default function TeamSection() {
   return (
-    <section id="team" className="py-16 md:py-20 bg-slate-50 border-t border-slate-200">
+    <section id="team" className="py-16 md:py-20 bg-brand-rose border-t border-brand-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
@@ -64,7 +64,7 @@ export default function TeamSection() {
         {/* Hàng trên: 4 thành viên */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {TEAM_MEMBERS.slice(0, 4).map((member) => (
-            <article key={member.mssv} className="bg-white border border-slate-200">
+            <article key={member.mssv} className="bg-white border border-brand-line">
               <div className="aspect-square bg-slate-100 border-b border-slate-200 overflow-hidden">
                 <img
                   src={member.image}
@@ -86,7 +86,7 @@ export default function TeamSection() {
           {TEAM_MEMBERS.slice(4, 7).map((member) => (
             <article
               key={member.mssv}
-              className="bg-white border border-slate-200 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
+              className="bg-white border border-brand-line w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
             >
               <div className="aspect-square bg-slate-100 border-b border-slate-200 overflow-hidden">
                 <img

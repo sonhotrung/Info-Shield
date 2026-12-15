@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-16 md:py-20 bg-white">
+    <section id="contact" className="py-14 md:py-20 bg-brand-rose">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-10">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy">Liên hệ Info Shield</h1>
@@ -45,7 +45,7 @@ export default function ContactSection() {
             <div className="mt-6">
               <Link
                 href="/members"
-                className="inline-block px-5 py-3 text-sm font-bold text-white bg-brand-navy hover:bg-brand-primary transition"
+                className="inline-block brand-button"
               >
                 Xem danh sách 7 thành viên →
               </Link>

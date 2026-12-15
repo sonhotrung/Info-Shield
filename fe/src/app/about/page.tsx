@@ -10,7 +10,7 @@ export default function AboutPage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="pt-28 pb-12 md:pt-32 md:pb-16 bg-slate-50 border-b border-slate-200">
+        <section className="border-b border-brand-line bg-brand-blush py-10 md:py-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy leading-tight mb-5">
               Xây dựng cộng đồng số minh bạch từ sự thật

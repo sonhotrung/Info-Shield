@@ -9,7 +9,7 @@ export default function NewsPage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="pt-28 pb-6 bg-white">
+        <section className="border-b border-brand-line bg-brand-blush py-10 md:py-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy leading-tight">
               Tin tức &amp; Cảnh báo tin giả

@@ -29,7 +29,7 @@ const PURPOSES = [
 
 export default function BenefitsSection() {
   return (
-    <section id="benefits" className="py-20 md:py-24 bg-white">
+    <section id="benefits" className="py-16 md:py-24 bg-brand-bg">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
           <motion.div
@@ -51,13 +51,13 @@ export default function BenefitsSection() {
 
             <p className="text-base text-slate-600 leading-relaxed mb-7">
               Với phương châm{" "}
-              <span className="font-bold text-brand-teal">“Bảo vệ niềm tin bằng sự thật”</span>, chúng tôi không chỉ
+              <span className="font-bold text-brand-primary">“Bảo vệ niềm tin bằng sự thật”</span>, chúng tôi không chỉ
               cảnh báo mà còn trao quyền để mỗi cá nhân tự tin kiểm chứng thông tin mỗi ngày.
             </p>
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-brand-navy hover:bg-brand-primary transition"
+              className="brand-button"
             >
               Tìm hiểu thêm về chúng tôi →
             </Link>
@@ -88,7 +88,7 @@ export default function BenefitsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-primary/50 p-6 transition-all"
+              className="group bg-brand-rose hover:bg-white border border-brand-line hover:border-brand-primary/50 p-6 transition-all"
             >
               <span className="inline-block text-2xl font-extrabold text-brand-primary mb-3">
                 {item.num}

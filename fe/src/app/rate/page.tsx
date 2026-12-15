@@ -83,7 +83,7 @@ export default function RatePage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="pt-28 pb-12 md:pt-32 md:pb-14 bg-white">
+        <section className="border-b border-brand-line bg-brand-blush py-10 md:py-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy leading-tight">
               Đánh giá trải nghiệm từ cộng đồng
@@ -95,7 +95,7 @@ export default function RatePage() {
           </div>
         </section>
 
-        <section className="pb-16">
+        <section className="py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 bg-white border border-slate-200 p-6 sm:p-7">
               <h2 className="text-xl font-bold text-brand-navy mb-1">Gửi ý kiến đánh giá của bạn</h2>
@@ -172,7 +172,7 @@ export default function RatePage() {
 
                 <button
                   type="submit"
-                  className="w-full py-3 text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 transition"
+                  className="brand-button w-full sm:w-auto"
                 >
                   Gửi đánh giá ngay
                 </button>

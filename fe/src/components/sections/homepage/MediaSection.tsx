@@ -65,7 +65,7 @@ export default function MediaSection() {
                 key={item.num}
                 className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-start gap-4"
               >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-primary to-brand-teal text-white font-extrabold grid place-items-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-brand-primary text-white font-extrabold grid place-items-center shrink-0">
                   {item.num}
                 </div>
                 <div>
