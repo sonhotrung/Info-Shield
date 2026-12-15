@@ -28,3 +28,18 @@ cd be
 npm start
 ```
 Kiểm tra healthcheck tại `http://localhost:5000/api/health`.
+
+## Triển khai tự động lên Vercel
+
+Workflow **Deploy to Vercel** triển khai production từ `main` sau mỗi lần push. Workflow cũng có thể chạy thủ công từ tab **Actions** trên nhánh `main`.
+
+Tạo hai dự án Vercel trong cùng một team. Đặt Root Directory mặc định cho cả hai vì workflow chạy lệnh trong `fe/` hoặc `be/` tương ứng.
+
+| Cấu hình trong GitHub Actions | Giá trị |
+| --- | --- |
+| Secret `VERCEL_TOKEN` | Access token có quyền triển khai trong team Vercel |
+| Variable `VERCEL_ORG_ID` | Team ID của Vercel |
+| Variable `VERCEL_FRONTEND_PROJECT_ID` | Project ID của frontend Next.js |
+| Variable `VERCEL_BACKEND_PROJECT_ID` | Project ID của backend Node.js |
+
+Kiểm tra trang chủ frontend và `GET /api/health` trên domain production của backend sau lần triển khai đầu tiên.
