@@ -75,6 +75,7 @@ export default function Footer() {
             <li><Link href="/about" className="hover:text-white transition">Về chúng tôi</Link></li>
             <li><Link href="/news" className="hover:text-white transition">Tin tức</Link></li>
             <li><Link href="/rate" className="hover:text-white transition">Đánh giá</Link></li>
+            <li><Link href="/contact" className="hover:text-white transition">Liên hệ</Link></li>
           </ul>
         </div>
 
@@ -83,17 +84,17 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-slate-400">
             <li><Link href="/#participate" className="hover:text-white transition">Hỏi đáp cùng chuyên gia</Link></li>
             <li><Link href="/news" className="hover:text-white transition">Quy trình xác thực tin tức</Link></li>
-            <li><Link href="/#contact" className="hover:text-white transition">Chính sách bảo mật</Link></li>
-            <li><Link href="/#contact" className="hover:text-white transition">Tư vấn 24/7</Link></li>
+            <li><Link href="/contact" className="hover:text-white transition">Chính sách bảo mật</Link></li>
+            <li><Link href="/contact" className="hover:text-white transition">Tư vấn 24/7</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-3">Liên hệ nhanh</h4>
           <ul className="space-y-2 text-sm text-slate-400">
-            <li>📍 Số 2, Phạm Văn Đồng, Cầu Giấy, HN</li>
-            <li>📞 0987 654 321</li>
-            <li>✉️ contact@infoshield.vn</li>
+            <li>Địa chỉ: Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội</li>
+            <li>Điện thoại: 0972927353</li>
+            <li>Email: quanghuynh.vqh@gmail.com</li>
           </ul>
         </div>
       </div>

@@ -21,7 +21,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     role: "Sinh viên Khoa NN&VH Nga – ULIS",
     rating: 5,
     quote:
-      "“Trong thời đại số hóa, tin tức lan truyền quá nhanh. Từ khi biết đến Info Shield, mình tự tin hơn khi tiếp nhận thông tin trên mạng nhờ công cụ Check AI và các bài cảnh báo kịp thời.”",
+      "“Trong thời đại số hóa, tin tức lan truyền quá nhanh. Từ khi biết đến Info Shield, mình tự tin hơn khi tiếp nhận thông tin trên mạng nhờ các bài cảnh báo kịp thời.”",
   },
   {
     id: "r2",
@@ -39,7 +39,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     role: "Thành viên CLB Truyền thông Sinh viên",
     rating: 5,
     quote:
-      "“Workshop kiểm chứng thông tin của Info Shield rất thiết thực. Sinh viên không chỉ học cách nhận diện Deepfake mà còn biết cách phản ánh tin xấu độc một cách có trách nhiệm.”",
+      "“Hoạt động kiểm chứng thông tin của Info Shield rất thiết thực. Sinh viên không chỉ học cách nhận diện Deepfake mà còn biết cách phản ánh tin xấu độc một cách có trách nhiệm.”",
   },
 ];
 
@@ -83,15 +83,12 @@ export default function RatePage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="pt-28 pb-14 md:pt-32 md:pb-16 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_45%)]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold uppercase tracking-wider mb-3">
-              Ý kiến &amp; Đánh giá · Rate Info Shield
-            </span>
+        <section className="pt-28 pb-12 md:pt-32 md:pb-14 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy leading-tight">
               Đánh giá trải nghiệm từ cộng đồng
             </h1>
-            <p className="mt-3 text-slate-600 max-w-2xl mx-auto">
+            <p className="mt-3 text-slate-600 max-w-2xl">
               Mọi ý kiến đóng góp của bạn giúp Info Shield hoàn thiện hơn các tính năng kiểm chứng tin tức và hoạt động
               vì cộng đồng sinh viên.
             </p>
@@ -100,11 +97,10 @@ export default function RatePage() {
 
         <section className="pb-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Form gửi đánh giá */}
-            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <div className="lg:col-span-5 bg-white border border-slate-200 p-6 sm:p-7">
               <h2 className="text-xl font-bold text-brand-navy mb-1">Gửi ý kiến đánh giá của bạn</h2>
               <p className="text-sm text-slate-600 mb-5">
-                Chia sẻ cảm nhận sau khi sử dụng công cụ hoặc tham gia hoạt động cùng Info Shield.
+                Chia sẻ cảm nhận sau khi sử dụng nền tảng hoặc tham gia hoạt động cùng Info Shield.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -141,7 +137,7 @@ export default function RatePage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Nguyễn Minh Anh"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
 
@@ -155,7 +151,7 @@ export default function RatePage() {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="VD: Sinh viên ULIS – ĐHQGHN"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
 
@@ -170,13 +166,13 @@ export default function RatePage() {
                     value={quote}
                     onChange={(e) => setQuote(e.target.value)}
                     placeholder="Chia sẻ trải nghiệm hoặc đề xuất cải thiện cho Info Shield..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-md hover:opacity-95 transition"
+                  className="w-full py-3 text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 transition"
                 >
                   Gửi đánh giá ngay
                 </button>
@@ -184,7 +180,7 @@ export default function RatePage() {
                 {submitted && (
                   <div
                     role="status"
-                    className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
+                    className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
                   >
                     Cảm ơn bạn! Đánh giá của bạn đã được ghi nhận và hiển thị ngay bên cạnh.
                   </div>
@@ -192,12 +188,11 @@ export default function RatePage() {
               </form>
             </div>
 
-            {/* Danh sách phản hồi */}
             <div className="lg:col-span-7 space-y-4">
               {reviews.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
+                  className="bg-white border border-slate-200 p-6"
                 >
                   <div className="text-amber-500 text-base tracking-widest mb-2" aria-label={`Đánh giá ${item.rating} trên 5 sao`}>
                     {"★".repeat(item.rating)}
@@ -205,7 +200,7 @@ export default function RatePage() {
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.quote}</p>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-brand-teal text-white font-extrabold text-xs grid place-items-center shrink-0">
+                    <div className="w-10 h-10 bg-brand-navy text-white font-extrabold text-xs grid place-items-center shrink-0">
                       {item.initials}
                     </div>
                     <div>

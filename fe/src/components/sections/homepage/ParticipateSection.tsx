@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 
 export default function ParticipateSection() {
+  const [activeTab, setActiveTab] = useState<"register" | "report">("register");
+
   const [regName, setRegName] = useState("");
   const [regPhone, setRegPhone] = useState("");
   const [regEmail, setRegEmail] = useState("");
@@ -45,33 +47,49 @@ export default function ParticipateSection() {
   };
 
   return (
-    <section id="participate" className="py-16 md:py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-brand-primary">
-            Hành động cùng Info Shield
-          </span>
-          <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-navy">
-            Đăng ký tham gia hoạt động &amp; Phản ánh tin giả
+    <section id="participate" className="py-16 md:py-20 bg-slate-50 border-t border-slate-200">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-brand-navy">
+            Gửi phản ánh và đăng ký tham gia
           </h2>
           <p className="mt-3 text-slate-600">
-            Trở thành thành viên cộng đồng Info Shield hoặc gửi tin nghi vấn để chúng tôi hỗ trợ xác minh kịp thời.
+            Chọn mục bên dưới để đăng ký tham gia hoạt động cùng Info Shield hoặc gửi tin nghi vấn cần kiểm chứng.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-          {/* Form Đăng ký tham gia hoạt động */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div className="mb-5">
-              <span className="inline-block px-2.5 py-1 rounded-md text-xs font-extrabold bg-blue-50 text-brand-primary mb-2">
-                Hoạt động cộng đồng
-              </span>
-              <h3 className="text-xl font-bold text-brand-navy">Form đăng ký tham gia hoạt động</h3>
-              <p className="text-sm text-slate-600 mt-1">
-                Đăng ký tham gia CLB Info Shield, Workshop kỹ năng kiểm chứng tin tức hoặc chiến dịch truyền thông.
-              </p>
-            </div>
+        {/* Tab Switcher */}
+        <div className="grid grid-cols-2 border border-slate-300 bg-white mb-6" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "register"}
+            onClick={() => setActiveTab("register")}
+            className={`py-3.5 px-4 text-sm font-bold transition ${
+              activeTab === "register"
+                ? "bg-brand-navy text-white"
+                : "bg-white text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            Đăng ký tham gia hoạt động
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "report"}
+            onClick={() => setActiveTab("report")}
+            className={`py-3.5 px-4 text-sm font-bold transition border-l border-slate-300 ${
+              activeTab === "report"
+                ? "bg-brand-danger text-white"
+                : "bg-white text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            Phản ánh tin giả, tin xấu độc
+          </button>
+        </div>
 
+        {activeTab === "register" ? (
+          <div className="bg-white border border-slate-200 p-6 sm:p-8">
             <form onSubmit={handleActivitySubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -85,7 +103,7 @@ export default function ParticipateSection() {
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder="Nguyễn Văn A"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
                 <div>
@@ -99,7 +117,7 @@ export default function ParticipateSection() {
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
                     placeholder="09xx xxx xxx"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
               </div>
@@ -116,7 +134,7 @@ export default function ParticipateSection() {
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="email@ulis.vnu.edu.vn"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
                 <div>
@@ -129,7 +147,7 @@ export default function ParticipateSection() {
                     value={regOrg}
                     onChange={(e) => setRegOrg(e.target.value)}
                     placeholder="VD: ĐH Ngoại ngữ - ĐHQGHN"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
               </div>
@@ -143,7 +161,7 @@ export default function ParticipateSection() {
                   required
                   value={regActivity}
                   onChange={(e) => setRegActivity(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-primary"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-primary"
                 >
                   <option value="">-- Chọn hoạt động --</option>
                   <option value="Workshop Nhận diện tin giả & AI Deepfake">
@@ -167,13 +185,13 @@ export default function ParticipateSection() {
                   value={regNote}
                   onChange={(e) => setRegNote(e.target.value)}
                   placeholder="Chia sẻ ngắn về kỹ năng bạn muốn học hỏi hoặc đóng góp..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-md hover:opacity-95 transition"
+                className="w-full py-3 text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 transition"
               >
                 Gửi đăng ký tham gia
               </button>
@@ -181,26 +199,15 @@ export default function ParticipateSection() {
               {activityMessage && (
                 <div
                   role="status"
-                  className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
+                  className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
                 >
                   {activityMessage}
                 </div>
               )}
             </form>
           </div>
-
-          {/* Form Phản ánh tin giả */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div className="mb-5">
-              <span className="inline-block px-2.5 py-1 rounded-md text-xs font-extrabold bg-red-50 text-brand-danger mb-2">
-                Tiếp nhận phản ánh 24/7
-              </span>
-              <h3 className="text-xl font-bold text-brand-navy">Phản ánh tin giả, tin xấu độc</h3>
-              <p className="text-sm text-slate-600 mt-1">
-                Phát hiện bài viết sai sự thật hoặc dấu hiệu lừa đảo? Gửi ngay thông tin để Info Shield kiểm chứng.
-              </p>
-            </div>
-
+        ) : (
+          <div className="bg-white border border-slate-200 p-6 sm:p-8">
             <form onSubmit={handleReportSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -214,7 +221,7 @@ export default function ParticipateSection() {
                     value={repName}
                     onChange={(e) => setRepName(e.target.value)}
                     placeholder="Trần Thị B"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
                 <div>
@@ -228,7 +235,7 @@ export default function ParticipateSection() {
                     value={repEmail}
                     onChange={(e) => setRepEmail(e.target.value)}
                     placeholder="contact@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                   />
                 </div>
               </div>
@@ -244,7 +251,7 @@ export default function ParticipateSection() {
                   value={repLink}
                   onChange={(e) => setRepLink(e.target.value)}
                   placeholder="https://..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                 />
               </div>
 
@@ -257,7 +264,7 @@ export default function ParticipateSection() {
                   required
                   value={repType}
                   onChange={(e) => setRepType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-primary"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-primary"
                 >
                   <option value="">-- Chọn phân loại --</option>
                   <option value="Giả mạo cơ quan, trường học">Giả mạo cơ quan, trường học</option>
@@ -278,13 +285,13 @@ export default function ParticipateSection() {
                   value={repDetail}
                   onChange={(e) => setRepDetail(e.target.value)}
                   placeholder="Mô tả ngắn gọn nội dung nghi vấn..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-brand-primary"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl text-sm font-bold text-white bg-brand-danger hover:bg-red-700 shadow-md transition"
+                className="w-full py-3 text-sm font-bold text-white bg-brand-danger hover:bg-red-700 transition"
               >
                 Gửi phản ánh kiểm chứng
               </button>
@@ -292,14 +299,14 @@ export default function ParticipateSection() {
               {reportMessage && (
                 <div
                   role="status"
-                  className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
+                  className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
                 >
                   {reportMessage}
                 </div>
               )}
             </form>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
