@@ -5,6 +5,7 @@ export interface TeamMember {
   name: string;
   mssv: string;
   image: string;
+  role: "Nhóm trưởng" | "Thành viên";
 }
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -12,36 +13,43 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Vũ Thị Hằng",
     mssv: "25040313",
     image: "/img/members/1.png",
+    role: "Nhóm trưởng",
   },
   {
     name: "Nguyễn Thu Hằng",
     mssv: "25042728",
     image: "/img/members/2.png",
+    role: "Thành viên",
   },
   {
     name: "Nguyễn Thu Hằng",
     mssv: "25040071",
     image: "/img/members/3.png",
+    role: "Thành viên",
   },
   {
     name: "Ngô Gia Hân",
     mssv: "25040626",
     image: "/img/members/4.png",
+    role: "Thành viên",
   },
   {
     name: "Nguyễn Lê Bảo Hân",
     mssv: "25040628",
     image: "/img/members/5.png",
+    role: "Thành viên",
   },
   {
     name: "Nguyễn Thị Bảo Hân",
     mssv: "25041624",
     image: "/img/members/6.png",
+    role: "Thành viên",
   },
   {
     name: "Phạm Gia Hân",
     mssv: "25040629",
     image: "/img/members/7.png",
+    role: "Thành viên",
   },
 ];
 
@@ -51,9 +59,9 @@ export default function TeamSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-brand-navy">Thành viên nhóm</h2>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-brand-navy">Thành viên Nhóm 40</h2>
             <p className="mt-2 text-slate-600 max-w-2xl">
-              Đội ngũ sinh viên thực hiện dự án Info Shield tại Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS).
+              Bảy sinh viên Nhóm 40 - FLF1007 thực hiện đề xuất INFO SHIELD tại Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS).
             </p>
           </div>
           <Link href="/members" className="text-sm font-bold text-brand-primary hover:underline shrink-0">
@@ -75,7 +83,8 @@ export default function TeamSection() {
               </div>
               <div className="p-5">
                 <h3 className="text-base font-bold text-brand-navy">{member.name}</h3>
-                <p className="text-sm text-slate-600 mt-1">MSSV: {member.mssv}</p>
+                <p className="mt-1 text-sm font-semibold text-brand-strong">{member.role}</p>
+                <p className="text-sm text-slate-600">MSSV: {member.mssv}</p>
               </div>
             </article>
           ))}
@@ -98,7 +107,8 @@ export default function TeamSection() {
               </div>
               <div className="p-5">
                 <h3 className="text-base font-bold text-brand-navy">{member.name}</h3>
-                <p className="text-sm text-slate-600 mt-1">MSSV: {member.mssv}</p>
+                <p className="mt-1 text-sm font-semibold text-brand-strong">{member.role}</p>
+                <p className="text-sm text-slate-600">MSSV: {member.mssv}</p>
               </div>
             </article>
           ))}

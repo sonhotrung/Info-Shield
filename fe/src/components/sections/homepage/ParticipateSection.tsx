@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { workshop } from "@/data/project";
 
 export default function ParticipateSection() {
   const [activeTab, setActiveTab] = useState<"register" | "report">("register");
@@ -9,7 +11,6 @@ export default function ParticipateSection() {
   const [regPhone, setRegPhone] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regOrg, setRegOrg] = useState("");
-  const [regActivity, setRegActivity] = useState("");
   const [regNote, setRegNote] = useState("");
   const [activityMessage, setActivityMessage] = useState("");
 
@@ -22,23 +23,17 @@ export default function ParticipateSection() {
 
   const handleActivitySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setActivityMessage(
-      `Đăng ký thành công! Cảm ơn ${regName.trim()} đã đăng ký tham gia "${regActivity}". Info Shield sẽ liên hệ qua email trong 24 giờ.`
-    );
+    setActivityMessage("Bạn đã hoàn tất biểu mẫu thử. Dữ liệu chỉ dùng để xem trước trên trang này.");
     setRegName("");
     setRegPhone("");
     setRegEmail("");
     setRegOrg("");
-    setRegActivity("");
     setRegNote("");
   };
 
   const handleReportSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const ticketId = `IS-${Math.floor(1000 + Math.random() * 9000)}`;
-    setReportMessage(
-      `Đã tiếp nhận phản ánh (Mã hồ sơ: ${ticketId}). Cảm ơn ${repName.trim()} đã chung tay bảo vệ cộng đồng khỏi tin giả!`
-    );
+    setReportMessage("Bạn đã hoàn tất biểu mẫu phản ánh thử. Dữ liệu chỉ dùng để xem trước trên trang này.");
     setRepName("");
     setRepEmail("");
     setRepLink("");
@@ -51,10 +46,11 @@ export default function ParticipateSection() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
-            Gửi phản ánh và đăng ký tham gia
+            Workshop và phản ánh tin nghi vấn
           </h2>
           <p className="mt-3 text-white/95">
-            Chọn mục bên dưới để đăng ký tham gia hoạt động cùng Info Shield hoặc gửi tin nghi vấn cần kiểm chứng.
+            Tìm hiểu workshop và thử biểu mẫu gửi thông tin cần kiểm chứng. Với liên hệ thực tế, hãy{" "}
+            <Link href="/contact" className="font-bold text-white underline">trao đổi với Nhóm 40</Link>.
           </p>
         </div>
 
@@ -71,7 +67,7 @@ export default function ParticipateSection() {
                 : "bg-transparent text-white hover:bg-brand-strong"
             }`}
           >
-            Đăng ký tham gia hoạt động
+            Workshop
           </button>
           <button
             type="button"
@@ -84,12 +80,17 @@ export default function ParticipateSection() {
                 : "bg-transparent text-white hover:bg-brand-strong"
             }`}
           >
-            Phản ánh tin giả, tin xấu độc
+            Phản ánh tin nghi vấn
           </button>
         </div>
 
         {activeTab === "register" ? (
           <div className="bg-white border border-slate-200 p-6 sm:p-8">
+            <div className="mb-6 border-l-4 border-brand-primary bg-brand-rose p-4">
+              <h3 className="font-extrabold">{workshop.title}</h3>
+              <p className="mt-1 text-sm text-slate-700">{workshop.description}</p>
+              <p className="mt-2 text-sm font-bold text-brand-strong">Dự kiến đăng thông tin đăng ký ngày {workshop.announcement}.</p>
+            </div>
             <form onSubmit={handleActivitySubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -152,28 +153,6 @@ export default function ParticipateSection() {
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="regActivity" className="block text-xs font-bold text-brand-navy mb-1">
-                  Hoạt động muốn tham gia *
-                </label>
-                <select
-                  id="regActivity"
-                  required
-                  value={regActivity}
-                  onChange={(e) => setRegActivity(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-primary"
-                >
-                  <option value="">-- Chọn hoạt động --</option>
-                  <option value="Workshop Nhận diện tin giả & AI Deepfake">
-                    Workshop: Nhận diện tin giả &amp; AI Deepfake
-                  </option>
-                  <option value="Thành viên CLB Info Shield">Đăng ký thành viên CLB Info Shield</option>
-                  <option value="Tình nguyện viên Chiến dịch Mạng An Toàn">
-                    Tình nguyện viên Chiến dịch Mạng An Toàn
-                  </option>
-                  <option value="Cuộc thi Fact-Check Sinh viên">Cuộc thi Fact-Check Sinh viên 2026</option>
-                </select>
-              </div>
 
               <div>
                 <label htmlFor="regNote" className="block text-xs font-bold text-brand-navy mb-1">
@@ -193,7 +172,7 @@ export default function ParticipateSection() {
                 type="submit"
                 className="brand-button w-full sm:w-auto"
               >
-                Gửi đăng ký tham gia
+                Thử biểu mẫu đăng ký
               </button>
 
               {activityMessage && (
@@ -293,7 +272,7 @@ export default function ParticipateSection() {
                 type="submit"
                 className="brand-button w-full sm:w-auto"
               >
-                Gửi phản ánh kiểm chứng
+                Thử biểu mẫu phản ánh
               </button>
 
               {reportMessage && (

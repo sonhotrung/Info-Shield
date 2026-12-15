@@ -53,7 +53,7 @@ export default function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <Link href="/#participate" className="brand-button !px-3 sm:!px-4" onClick={() => setOpen(false)}>
-            Đăng ký ngay
+            Xem workshop
           </Link>
           <button
             id="site-menu-toggle"

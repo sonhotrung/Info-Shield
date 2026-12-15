@@ -13,35 +13,6 @@ interface ReviewItem {
   quote: string;
 }
 
-const INITIAL_REVIEWS: ReviewItem[] = [
-  {
-    id: "r1",
-    initials: "NH",
-    name: "Nguyễn Quang Huy",
-    role: "Sinh viên Khoa NN&VH Nga – ULIS",
-    rating: 5,
-    quote:
-      "“Trong thời đại số hóa, tin tức lan truyền quá nhanh. Từ khi biết đến Info Shield, mình tự tin hơn khi tiếp nhận thông tin trên mạng nhờ các bài cảnh báo kịp thời.”",
-  },
-  {
-    id: "r2",
-    initials: "LH",
-    name: "Lê Minh Hương",
-    role: "Sinh viên năm 2 – Ngôn ngữ Anh",
-    rating: 5,
-    quote:
-      "“Nhờ chuyên mục cảnh báo học bổng giả trên Info Shield, mình đã kịp thời nhắc bạn bè không bấm vào link lạ yêu cầu nhập CCCD. Giao diện rất dễ nhìn và thông tin cực kỳ sát thực tế.”",
-  },
-  {
-    id: "r3",
-    initials: "TA",
-    name: "Trần Tuấn Anh",
-    role: "Thành viên CLB Truyền thông Sinh viên",
-    rating: 5,
-    quote:
-      "“Hoạt động kiểm chứng thông tin của Info Shield rất thiết thực. Sinh viên không chỉ học cách nhận diện Deepfake mà còn biết cách phản ánh tin xấu độc một cách có trách nhiệm.”",
-  },
-];
 
 function getInitials(fullName: string) {
   const parts = fullName.trim().split(/\s+/);
@@ -50,7 +21,7 @@ function getInitials(fullName: string) {
 }
 
 export default function RatePage() {
-  const [reviews, setReviews] = useState<ReviewItem[]>(INITIAL_REVIEWS);
+  const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [rating, setRating] = useState(5);
@@ -86,11 +57,10 @@ export default function RatePage() {
         <section className="border-b border-brand-line bg-brand-blush py-10 md:py-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy leading-tight">
-              Đánh giá trải nghiệm từ cộng đồng
+              Góp ý trải nghiệm INFO SHIELD
             </h1>
             <p className="mt-3 text-slate-600 max-w-2xl">
-              Mọi ý kiến đóng góp của bạn giúp Info Shield hoàn thiện hơn các tính năng kiểm chứng tin tức và hoạt động
-              vì cộng đồng sinh viên.
+              Thử biểu mẫu góp ý nội dung và hoạt động của dự án. Bản xem trước sẽ hiển thị trên trang này.
             </p>
           </div>
         </section>
@@ -98,9 +68,9 @@ export default function RatePage() {
         <section className="py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 bg-white border border-slate-200 p-6 sm:p-7">
-              <h2 className="text-xl font-bold text-brand-navy mb-1">Gửi ý kiến đánh giá của bạn</h2>
+              <h2 className="text-xl font-bold text-brand-navy mb-1">Viết góp ý</h2>
               <p className="text-sm text-slate-600 mb-5">
-                Chia sẻ cảm nhận sau khi sử dụng nền tảng hoặc tham gia hoạt động cùng Info Shield.
+                Chia sẻ điều bạn muốn cải thiện trong bản thử nghiệm.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -174,7 +144,7 @@ export default function RatePage() {
                   type="submit"
                   className="brand-button w-full sm:w-auto"
                 >
-                  Gửi đánh giá ngay
+                  Xem trước góp ý
                 </button>
 
                 {submitted && (
@@ -182,13 +152,15 @@ export default function RatePage() {
                     role="status"
                     className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
                   >
-                    Cảm ơn bạn! Đánh giá của bạn đã được ghi nhận và hiển thị ngay bên cạnh.
+                    Góp ý đã hiển thị trong bản xem trước của phiên này.
                   </div>
                 )}
               </form>
             </div>
 
             <div className="lg:col-span-7 space-y-4">
+              <h2 className="text-xl font-extrabold">Bản xem trước</h2>
+              {reviews.length === 0 && <p className="text-sm text-slate-600">Điền biểu mẫu để xem góp ý của bạn tại đây.</p>}
               {reviews.map((item) => (
                 <article
                   key={item.id}

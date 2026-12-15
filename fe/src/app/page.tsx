@@ -14,10 +14,10 @@ export default function Home() {
       <div className="flex-grow">
         <HeroSection />
         <BenefitsSection />
-        <TeamSection />
         <NewsSection />
         <ParticipateSection />
         <TestimonialsSection />
+        <TeamSection />
       </div>
       <Footer />
     </main>
