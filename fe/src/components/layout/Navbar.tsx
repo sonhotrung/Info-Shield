@@ -17,7 +17,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-3 z-50 px-4 sm:px-6">
+    <header className="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-full shadow-lg shadow-slate-900/5 px-4 sm:px-6 h-16 flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
         {/* Left: Brand Logo & Slogan */}
         <Link

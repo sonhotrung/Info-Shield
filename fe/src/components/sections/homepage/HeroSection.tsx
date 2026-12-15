@@ -1,140 +1,156 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+
+interface SlideItem {
+  id: number;
+  title: string;
+  lead: string;
+  ctaLabel: string;
+  href: string;
+  bgImage: string;
+  direction: "left-to-right" | "top-to-bottom" | "right-to-left" | "bottom-to-top";
+}
+
+const SLIDES: SlideItem[] = [
+  {
+    id: 1,
+    title: "INFO SHIELD – Bảo vệ niềm tin bằng sự thật",
+    lead: "Khám phá hành trình, sứ mệnh và đội ngũ sinh viên ULIS đứng sau lá chắn cộng đồng phòng chống tin giả trên không gian mạng.",
+    ctaLabel: "Tìm hiểu Về chúng tôi →",
+    href: "/about",
+    bgImage: "/img/hero-slide-1.svg",
+    direction: "left-to-right",
+  },
+  {
+    id: 2,
+    title: "Cập nhật tin giả & Sàng lọc nhanh với Check AI",
+    lead: "Theo dõi các cảnh báo lừa đảo học bổng, Deepfake AI mới nhất và thử ngay công cụ phân tích độ tin cậy chỉ trong vài giây.",
+    ctaLabel: "Xem Tin tức & Cảnh báo →",
+    href: "/news",
+    bgImage: "/img/hero-slide-2.svg",
+    direction: "top-to-bottom",
+  },
+  {
+    id: 3,
+    title: "Cộng đồng nói gì về Info Shield?",
+    lead: "Lắng nghe chia sẻ thực tế từ sinh viên đã trải nghiệm nền tảng và gửi đánh giá của riêng bạn để giúp chúng tôi hoàn thiện hơn.",
+    ctaLabel: "Xem & Gửi Đánh giá →",
+    href: "/rate",
+    bgImage: "/img/hero-slide-3.svg",
+    direction: "right-to-left",
+  },
+  {
+    id: 4,
+    title: "Liên hệ & Đồng hành cùng Info Shield",
+    lead: "Gửi email trực tiếp, xem bản đồ văn phòng tại Đại học Ngoại ngữ – ĐHQGHN (ULIS) hoặc liên hệ hotline hỗ trợ 24/7.",
+    ctaLabel: "Đi tới Liên hệ →",
+    href: "/#contact",
+    bgImage: "/img/hero-slide-4.svg",
+    direction: "bottom-to-top",
+  },
+];
+
+const slideVariants = {
+  enter: (direction: SlideItem["direction"]) => {
+    switch (direction) {
+      case "left-to-right":
+        return { x: "-100%", y: 0, opacity: 0 };
+      case "top-to-bottom":
+        return { x: 0, y: "-100%", opacity: 0 };
+      case "right-to-left":
+        return { x: "100%", y: 0, opacity: 0 };
+      case "bottom-to-top":
+        return { x: 0, y: "100%", opacity: 0 };
+    }
+  },
+  center: {
+    x: 0,
+    y: 0,
+    opacity: 1,
+  },
+  exit: (direction: SlideItem["direction"]) => {
+    switch (direction) {
+      case "left-to-right":
+        return { x: "100%", y: 0, opacity: 0 };
+      case "top-to-bottom":
+        return { x: 0, y: "100%", opacity: 0 };
+      case "right-to-left":
+        return { x: "-100%", y: 0, opacity: 0 };
+      case "bottom-to-top":
+        return { x: 0, y: "-100%", opacity: 0 };
+    }
+  },
+};
 
 export default function HeroSection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentSlide = SLIDES[currentIndex];
+
   return (
     <section
       id="hero"
-      className="py-16 md:py-20 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(37,99,235,0.1),transparent_45%)]"
+      className="relative w-full h-[100dvh] min-h-[100dvh] overflow-hidden bg-slate-950 text-white"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <AnimatePresence mode="wait" custom={currentSlide.direction}>
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="lg:col-span-7"
+          key={currentSlide.id}
+          custom={currentSlide.direction}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 bg-cover bg-center flex items-end sm:items-center"
+          style={{ backgroundImage: `url('${currentSlide.bgImage}')` }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-brand-primary text-xs sm:text-sm font-bold mb-4">
-            <span className="w-2 h-2 rounded-full bg-brand-teal ring-4 ring-teal-500/20" />
-            Cộng đồng phòng chống tin giả &amp; an toàn thông tin số
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-slate-950/25" />
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-navy leading-tight mb-4">
-            <span className="bg-gradient-to-r from-brand-primary to-brand-teal bg-clip-text text-transparent">
-              INFO SHIELD
-            </span>
-            <br />
-            Lá chắn thông tin chuẩn xác cho thế hệ số
-          </h1>
+          <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 w-full pb-20 sm:pb-0">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-3xl mb-4">
+              {currentSlide.title}
+            </h1>
 
-          <p className="text-base sm:text-lg font-bold text-brand-teal mb-3">
-            “Bảo vệ niềm tin bằng sự thật.”
-          </p>
+            <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed mb-7">
+              {currentSlide.lead}
+            </p>
 
-          <p className="text-slate-600 text-base leading-relaxed mb-7">
-            Trong kỷ nguyên mạng xã hội bùng nổ, tin giả và lừa đảo công nghệ cao lan truyền từng giây.{" "}
-            <strong className="text-brand-navy">Info Shield</strong> đồng hành cùng sinh viên và cộng đồng trong
-            việc kiểm chứng nguồn tin, cảnh báo chiêu trò lừa đảo và trang bị kỹ năng phản biện thông minh.
-          </p>
-
-          <div className="flex flex-wrap gap-3 mb-8">
-            <a
-              href="#check-ai"
-              className="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 transition"
+            <Link
+              href={currentSlide.href}
+              className="inline-flex items-center px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-lg shadow-blue-500/25 hover:scale-[1.02] transition"
             >
-              Kiểm chứng tin ngay (Check AI)
-            </a>
-            <a
-              href="#participate"
-              className="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-brand-navy bg-white border border-slate-200 hover:border-brand-primary hover:text-brand-primary transition"
-            >
-              Đăng ký tham gia hoạt động
-            </a>
-          </div>
-
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
-            <div>
-              <strong className="block text-xl sm:text-2xl font-extrabold text-brand-navy">1.250+</strong>
-              <span className="text-xs sm:text-sm text-slate-500">Tin tức đã kiểm chứng</span>
-            </div>
-            <div>
-              <strong className="block text-xl sm:text-2xl font-extrabold text-brand-navy">340+</strong>
-              <span className="text-xs sm:text-sm text-slate-500">Cảnh báo lừa đảo mới</span>
-            </div>
-            <div>
-              <strong className="block text-xl sm:text-2xl font-extrabold text-brand-navy">5.000+</strong>
-              <span className="text-xs sm:text-sm text-slate-500">Sinh viên tham gia</span>
-            </div>
+              {currentSlide.ctaLabel}
+            </Link>
           </div>
         </motion.div>
+      </AnimatePresence>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="lg:col-span-5"
-        >
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xl">
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
-                ✓ Đã xác minh bởi Info Shield
-              </span>
-              <span className="text-xs font-bold text-slate-500">Fact-Check 24/7</span>
-            </div>
-
-            <div className="rounded-xl overflow-hidden mb-4">
-              <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu tượng khiên bảo vệ thông tin">
-                <rect width="360" height="220" rx="16" fill="#0F172A" />
-                <circle cx="180" cy="110" r="82" stroke="#1E3A8A" strokeWidth="2" strokeDasharray="6 6" />
-                <circle cx="180" cy="110" r="58" fill="#1E293B" stroke="#0D9488" strokeWidth="2" />
-                <path
-                  d="M180 62L142 78V108C142 133.5 158.2 156.8 180 164C201.8 156.8 218 133.5 218 108V78L180 62Z"
-                  fill="url(#heroShieldGrad)"
-                />
-                <path
-                  d="M165 111L175 121L197 99"
-                  stroke="#FFFFFF"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect x="24" y="28" width="96" height="28" rx="8" fill="#1E293B" stroke="#334155" />
-                <circle cx="38" cy="42" r="5" fill="#10B981" />
-                <rect x="50" y="38" width="56" height="8" rx="4" fill="#94A3B8" />
-                <rect x="236" y="162" width="102" height="32" rx="8" fill="#1E293B" stroke="#334155" />
-                <circle cx="252" cy="178" r="5" fill="#EF4444" />
-                <rect x="264" y="174" width="60" height="8" rx="4" fill="#FCA5A5" />
-                <defs>
-                  <linearGradient id="heroShieldGrad" x1="142" y1="62" x2="218" y2="164" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#2563EB" />
-                    <stop offset="1" stopColor="#0D9488" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-100">
-                <span className="px-2 py-0.5 rounded text-[11px] font-extrabold bg-red-100 text-brand-danger shrink-0">
-                  TIN GIẢ
-                </span>
-                <p className="text-xs sm:text-sm font-medium text-slate-700">
-                  Giả mạo văn bản Bộ GD-ĐT cấp học bổng 80% qua link lạ
-                </p>
-              </div>
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-100">
-                <span className="px-2 py-0.5 rounded text-[11px] font-extrabold bg-emerald-100 text-emerald-700 shrink-0">
-                  XÁC THỰC
-                </span>
-                <p className="text-xs sm:text-sm font-medium text-slate-700">
-                  Khuyến cáo kiểm tra nguồn chính thống trước khi chia sẻ
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+      {/* Compact Slide Indicators */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-slate-900/55 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/15">
+        {SLIDES.map((slide, idx) => {
+          const active = idx === currentIndex;
+          return (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => setCurrentIndex(idx)}
+              aria-label={`Chuyển đến slide ${idx + 1}: ${slide.title}`}
+              className={`h-1.5 rounded-full transition-all ${
+                active ? "w-5 bg-teal-400" : "w-1.5 bg-white/40 hover:bg-white/70"
+              }`}
+            />
+          );
+        })}
       </div>
     </section>
   );
