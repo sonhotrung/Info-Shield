@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { name: "Về chúng tôi", href: "/about" },
   { name: "Thành viên", href: "/members" },
   { name: "Tin tức", href: "/news" },
-  { name: "Đánh giá", href: "/rate" },
+  { name: "Góp ý & Đánh giá", href: "/rate" },
   { name: "Liên hệ", href: "/contact" },
 ];
 
@@ -53,7 +53,7 @@ export default function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <Link href="/#participate" className="brand-button !px-3 sm:!px-4" onClick={() => setOpen(false)}>
-            Xem workshop
+            Gửi phản ánh
           </Link>
           <button
             id="site-menu-toggle"

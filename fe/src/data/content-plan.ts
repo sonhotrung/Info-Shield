@@ -1,5 +1,3 @@
-import { workshop } from "./project";
-
 export interface ContentTopic {
   id: string;
   date: string;
@@ -61,13 +59,6 @@ export const contentPlan: ContentTopic[] = [
     title: "Giải mã tin đồn công nghệ Deepfake",
     summary: "Phân tích một trường hợp video giả mạo hoặc hình ảnh được chỉnh sửa bằng AI.",
     image: "/img/hero-slide-3.webp",
-  },
-  {
-    id: "workshop", date: workshop.announcement, category: "Workshop",
-    title: `Đăng ký Workshop “${workshop.title}”`,
-    summary: workshop.description,
-    image: "/img/hero-slide-3.webp",
-    link: { href: "/#participate", label: "Xem thông tin workshop →" },
   },
   {
     id: "dai-su-kiem-chung", date: "17/04/2027", category: "Cộng đồng",
