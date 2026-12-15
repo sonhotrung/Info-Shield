@@ -24,8 +24,8 @@ export default function Footer() {
         <div>
           <h2 className="mb-3 text-sm font-bold uppercase tracking-wide">Tham gia</h2>
           <ul className="space-y-2 text-sm text-stone-300">
-            <li><Link href="/#participate" className="hover:text-white hover:underline">Workshop và phản ánh</Link></li>
-            <li><Link href="/rate" className="hover:text-white hover:underline">Góp ý trải nghiệm</Link></li>
+            <li><Link href="/#participate" className="hover:text-white hover:underline">Phản ánh tin nghi vấn</Link></li>
+            <li><Link href="/rate" className="hover:text-white hover:underline">Góp ý &amp; Đánh giá</Link></li>
           </ul>
         </div>
         <div>
