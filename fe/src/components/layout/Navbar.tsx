@@ -7,9 +7,10 @@ import { usePathname } from "next/navigation";
 const NAV_LINKS = [
   { name: "Trang chủ", href: "/" },
   { name: "Về chúng tôi", href: "/about" },
+  { name: "Thành viên", href: "/members" },
   { name: "Tin tức", href: "/news" },
   { name: "Đánh giá", href: "/rate" },
-  { name: "Liên hệ", href: "/#contact" },
+  { name: "Liên hệ", href: "/contact" },
 ];
 
 export default function Navbar() {

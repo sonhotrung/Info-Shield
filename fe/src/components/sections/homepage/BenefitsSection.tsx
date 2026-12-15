@@ -31,7 +31,6 @@ export default function BenefitsSection() {
   return (
     <section id="benefits" className="py-20 md:py-24 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Top split: Intro text (left) + Featured Image (right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -40,10 +39,6 @@ export default function BenefitsSection() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-6"
           >
-            <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-brand-primary text-xs font-extrabold uppercase tracking-widest mb-4">
-              Về Info Shield
-            </span>
-
             <h2 className="text-3xl sm:text-5xl font-extrabold text-brand-navy tracking-tight leading-tight mb-5">
               Giới thiệu và Mục đích
             </h2>
@@ -62,7 +57,7 @@ export default function BenefitsSection() {
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-brand-navy hover:bg-brand-primary transition shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-brand-navy hover:bg-brand-primary transition"
             >
               Tìm hiểu thêm về chúng tôi →
             </Link>
@@ -75,7 +70,7 @@ export default function BenefitsSection() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6"
           >
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-slate-900 aspect-[16/11]">
+            <div className="relative overflow-hidden border border-slate-200 bg-slate-900 aspect-[16/11]">
               <img
                 src="/img/about-purpose.svg"
                 alt="Minh họa Giới thiệu và Mục đích Info Shield"
@@ -85,7 +80,6 @@ export default function BenefitsSection() {
           </motion.div>
         </div>
 
-        {/* Bottom: 4 crisp numbered purposes */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {PURPOSES.map((item, idx) => (
             <motion.article
@@ -94,9 +88,9 @@ export default function BenefitsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-primary/50 rounded-2xl p-6 transition-all hover:shadow-lg"
+              className="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-primary/50 p-6 transition-all"
             >
-              <span className="inline-block text-2xl font-extrabold bg-gradient-to-r from-brand-primary to-brand-teal bg-clip-text text-transparent mb-3">
+              <span className="inline-block text-2xl font-extrabold text-brand-primary mb-3">
                 {item.num}
               </span>
               <h3 className="text-base font-bold text-brand-navy mb-2 group-hover:text-brand-primary transition-colors">

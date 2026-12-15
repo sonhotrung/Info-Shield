@@ -47,7 +47,7 @@ const SLIDES: SlideItem[] = [
     title: "Liên hệ & Đồng hành cùng Info Shield",
     lead: "Gửi email trực tiếp, xem bản đồ văn phòng tại Đại học Ngoại ngữ – ĐHQGHN (ULIS) hoặc liên hệ hotline hỗ trợ 24/7.",
     ctaLabel: "Đi tới Liên hệ →",
-    href: "/#contact",
+    href: "/contact",
     bgImage: "/img/hero-slide-4.svg",
     direction: "bottom-to-top",
   },
@@ -127,7 +127,7 @@ export default function HeroSection() {
 
             <Link
               href={currentSlide.href}
-              className="inline-flex items-center px-6 py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-lg shadow-blue-500/25 hover:scale-[1.02] transition"
+              className="inline-flex items-center px-6 py-3.5 text-sm sm:text-base font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-lg shadow-blue-500/25 hover:scale-[1.02] transition"
             >
               {currentSlide.ctaLabel}
             </Link>
