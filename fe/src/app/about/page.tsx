@@ -16,7 +16,7 @@ export default function AboutPage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="py-16 md:py-20 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_45%)]">
+        <section className="pt-28 pb-16 md:pt-32 md:pb-20 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_45%)]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-brand-primary text-xs font-extrabold uppercase tracking-wider mb-4">
               Về chúng tôi · About Info Shield
