@@ -7,7 +7,7 @@ export interface ContentTopic {
   title: string;
   summary: string;
   image?: string;
-  href?: string;
+  link?: { href: string; label: string };
 }
 
 export const contentPlan: ContentTopic[] = [
@@ -15,7 +15,7 @@ export const contentPlan: ContentTopic[] = [
     id: "chao-mung", date: "05/02/2027", category: "Dự án",
     title: "Chào mừng đến với INFO SHIELD!",
     summary: "Giới thiệu dự án, mục tiêu phòng chống tin giả và cách cộng đồng có thể tham gia.",
-    href: "/about",
+    link: { href: "/about", label: "Tìm hiểu về dự án →" },
   },
   {
     id: "that-hay-gia", date: "10/02/2027", category: "Góc nhìn",
@@ -33,6 +33,7 @@ export const contentPlan: ContentTopic[] = [
     title: "Nhận diện tin giả chỉ với 3 bước!",
     summary: "Hướng dẫn kiểm tra độ tin cậy của thông tin trên Internet.",
     image: "/img/hero-slide-1.webp",
+    link: { href: "/#media", label: "Xem video 3 bước →" },
   },
   {
     id: "cong-cu-kiem-chung", date: "28/02/2027", category: "Cẩm nang",
@@ -66,7 +67,7 @@ export const contentPlan: ContentTopic[] = [
     title: `Đăng ký Workshop “${workshop.title}”`,
     summary: workshop.description,
     image: "/img/hero-slide-3.webp",
-    href: "/#participate",
+    link: { href: "/#participate", label: "Xem thông tin workshop →" },
   },
   {
     id: "dai-su-kiem-chung", date: "17/04/2027", category: "Cộng đồng",

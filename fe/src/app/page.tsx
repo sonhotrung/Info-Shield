@@ -4,6 +4,7 @@ import HeroSection from "@/components/sections/homepage/HeroSection";
 import BenefitsSection from "@/components/sections/homepage/BenefitsSection";
 import TeamSection from "@/components/sections/homepage/TeamSection";
 import NewsSection from "@/components/sections/homepage/NewsSection";
+import MediaSection from "@/components/sections/homepage/MediaSection";
 import ParticipateSection from "@/components/sections/homepage/ParticipateSection";
 import TestimonialsSection from "@/components/sections/homepage/TestimonialsSection";
 
@@ -15,6 +16,7 @@ export default function Home() {
         <HeroSection />
         <BenefitsSection />
         <NewsSection />
+        <MediaSection />
         <ParticipateSection />
         <TestimonialsSection />
         <TeamSection />
