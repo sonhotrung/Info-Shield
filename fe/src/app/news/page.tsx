@@ -11,7 +11,7 @@ export default function NewsPage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="pt-14 pb-6 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.08),transparent_45%)]">
+        <section className="pt-28 pb-6 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.08),transparent_45%)]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <span className="inline-block px-3.5 py-1 rounded-full bg-red-50 border border-red-200 text-brand-danger text-xs font-extrabold uppercase tracking-wider mb-3">
               Tin tức &amp; Cảnh báo

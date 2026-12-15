@@ -83,7 +83,7 @@ export default function RatePage() {
       <Navbar />
 
       <div className="flex-grow">
-        <section className="py-14 md:py-16 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_45%)]">
+        <section className="pt-28 pb-14 md:pt-32 md:pb-16 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_45%)]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <span className="inline-block px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold uppercase tracking-wider mb-3">
               Ý kiến &amp; Đánh giá · Rate Info Shield
