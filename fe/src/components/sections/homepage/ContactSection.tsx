@@ -1,140 +1,89 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 
 export default function ContactSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSent(true);
-    setName("");
-    setEmail("");
-    setMessage("");
-  };
-
   return (
-    <section id="contact" className="py-16 md:py-20 bg-white border-t border-slate-200">
+    <section id="contact" className="py-16 md:py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-brand-primary">
-            Kết nối với chúng tôi
-          </span>
-          <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-navy">
-            Liên hệ Info Shield
-          </h2>
+        <div className="max-w-2xl mb-10">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy">Liên hệ Info Shield</h1>
           <p className="mt-3 text-slate-600">
-            Để lại email hoặc ghé thăm văn phòng Info Shield tại Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS).
+            Thông tin liên hệ chính thức và giới thiệu đội ngũ thực hiện dự án Info Shield tại Trường Đại học Ngoại ngữ
+            – ĐHQGHN (ULIS).
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Bên trái: Biểu mẫu điền mail */}
-          <div className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
-            <h3 className="text-xl font-bold text-brand-navy mb-1">Gửi email liên hệ</h3>
-            <p className="text-sm text-slate-600 mb-5">
-              Chúng tôi sẽ phản hồi qua email của bạn trong thời gian sớm nhất.
-            </p>
+          {/* Bên trái: Giới thiệu thành viên & thông tin dự án */}
+          <div className="lg:col-span-5 bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-brand-navy mb-2">Đội ngũ thực hiện Info Shield</h2>
+              <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                Dự án được xây dựng và vận hành bởi nhóm 7 sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS) với mong
+                muốn lan tỏa kỹ năng nhận diện tin giả và bảo vệ niềm tin số trong cộng đồng sinh viên.
+              </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="contactName" className="block text-xs font-bold text-brand-navy mb-1">
-                  Họ và tên
-                </label>
-                <input
-                  id="contactName"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Nguyễn Văn A"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-brand-primary"
-                />
+              <div className="space-y-2 text-sm text-slate-700 border-t border-slate-200 pt-4">
+                <p>
+                  <strong className="text-brand-navy">Địa chỉ:</strong> Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội
+                </p>
+                <p>
+                  <strong className="text-brand-navy">Điện thoại:</strong>{" "}
+                  <a href="tel:0972927353" className="text-brand-primary font-semibold hover:underline">
+                    0972927353
+                  </a>
+                </p>
+                <p>
+                  <strong className="text-brand-navy">Email:</strong>{" "}
+                  <a href="mailto:quanghuynh.vqh@gmail.com" className="text-brand-primary font-semibold hover:underline">
+                    quanghuynh.vqh@gmail.com
+                  </a>
+                </p>
               </div>
+            </div>
 
-              <div>
-                <label htmlFor="contactEmail" className="block text-xs font-bold text-brand-navy mb-1">
-                  Email của bạn *
-                </label>
-                <input
-                  id="contactEmail"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="example@ulis.vnu.edu.vn"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-brand-primary"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contactMessage" className="block text-xs font-bold text-brand-navy mb-1">
-                  Nội dung cần hỗ trợ *
-                </label>
-                <textarea
-                  id="contactMessage"
-                  rows={4}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Nhập câu hỏi, góp ý hoặc yêu cầu hợp tác..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-brand-primary"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-primary to-brand-teal shadow-md hover:opacity-95 transition"
+            <div className="mt-6">
+              <Link
+                href="/members"
+                className="inline-block px-5 py-3 text-sm font-bold text-white bg-brand-navy hover:bg-brand-primary transition"
               >
-                Gửi email liên hệ
-              </button>
-
-              {sent && (
-                <div
-                  role="status"
-                  className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"
-                >
-                  Đã gửi thông tin liên hệ! Info Shield sẽ phản hồi qua email của bạn sớm nhất.
-                </div>
-              )}
-            </form>
+                Xem danh sách 7 thành viên →
+              </Link>
+            </div>
           </div>
 
           {/* Bên phải: Map ULIS ở trên + SĐT bên dưới bên phải */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="flex-1 min-h-[300px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 relative">
+            <div className="flex-1 min-h-[320px] overflow-hidden border border-slate-200 bg-slate-100">
               <iframe
                 title="Bản đồ Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS)"
                 src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Ngo%E1%BA%A1i+ng%E1%BB%AF+-+%C4%90HQGHN,+S%E1%BB%91+2+Ph%E1%BA%A1m+V%C4%83n+%C4%90%E1%BB%93ng,+C%E1%BA%A7u+Gi%E1%BA%A5y,+H%C3%A0+N%E1%BB%99i&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full min-h-[300px] border-0"
+                className="w-full h-full min-h-[320px] border-0"
               />
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-slate-50 border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <a
                   href="https://maps.google.com/?q=Trường+Đại+học+Ngoại+ngữ+-+ĐHQGHN,+Số+2+Phạm+Văn+Đồng,+Cầu+Giấy,+Hà+Nội"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-bold text-brand-primary hover:underline inline-flex items-center gap-1.5"
+                  className="text-sm font-bold text-brand-primary hover:underline"
                 >
-                  📍 Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS) ↗
+                  Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS)
                 </a>
-                <p className="text-xs text-slate-600 mt-1">Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội</p>
+                <p className="text-xs text-slate-600 mt-1">Địa chỉ: Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội</p>
               </div>
 
               <div className="sm:text-right shrink-0">
-                <span className="block text-xs font-semibold text-slate-500">Hotline / SĐT hỗ trợ</span>
+                <span className="block text-xs font-semibold text-slate-500">Số điện thoại hỗ trợ</span>
                 <a
-                  href="tel:0987654321"
+                  href="tel:0972927353"
                   className="text-lg font-extrabold text-brand-navy hover:text-brand-primary transition"
                 >
-                  📞 0987 654 321
+                  0972927353
                 </a>
               </div>
             </div>
