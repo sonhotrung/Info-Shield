@@ -1,84 +1,112 @@
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import AboutHero from "@/components/sections/about/AboutHero";
 import TeamSection from "@/components/sections/homepage/TeamSection";
-import { plannedProducts, project, projectGoals, projectMilestones, surveyStats } from "@/data/project";
+import { plannedProducts, project, projectGoals, surveyStats } from "@/data/project";
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col bg-[#FAFAFA]">
       <Navbar />
+
       <div className="flex-grow">
-        <section className="border-b border-brand-line bg-brand-blush py-10 md:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="mb-3 text-sm font-bold text-brand-strong">{project.group}</p>
-            <h1 className="max-w-4xl text-3xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
-              {project.subtitle}
-            </h1>
-            <p className="mt-4 max-w-3xl leading-relaxed text-slate-700 sm:text-lg">
-              INFO SHIELD là đề xuất dự án của {project.group} tại {project.institution}. Dự án ưu tiên sinh viên, giúp hình thành thói quen đối chiếu nguồn tin trước khi chia sẻ.
-            </p>
-          </div>
-        </section>
+        {/* 1. Hero Banner (Full-screen 1 slide giống Hero trang chủ, chỉ có hiệu ứng chữ hiện ra) */}
+        <AboutHero />
 
-        <section className="py-14 md:py-20" aria-labelledby="goals-title">
+        {/* 2. Bảng số liệu chi tiết (Impact từ khảo sát ULIS) */}
+        <section className="bg-[#FFF0F3] border-b border-[#E11D48]/20 py-14 md:py-16" aria-labelledby="survey-title">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 id="goals-title" className="mb-6 text-3xl font-extrabold">Mục tiêu dự án</h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {projectGoals.map(({ title, description }) => (
-                <article key={title} className="border border-brand-line bg-white p-5">
-                  <h3 className="mb-2 font-bold">{title}</h3><p className="text-sm leading-relaxed text-slate-600">{description}</p>
-                </article>
-              ))}
+            <div className="max-w-2xl mb-8">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#E11D48] mb-2">
+                Số liệu khảo sát thực tế
+              </p>
+              <h2 id="survey-title" className="text-2xl sm:text-4xl font-extrabold text-[#1E293B]">
+                Sinh viên ULIS đối mặt với tin giả ra sao?
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-600">
+                Kết quả khảo sát của {project.group} tại ULIS gồm 74 câu trả lời cho thấy khoảng trống lớn về thói quen
+                và công cụ kiểm chứng thông tin.
+              </p>
             </div>
-          </div>
-        </section>
 
-        <section className="border-y border-brand-line bg-brand-rose py-14" aria-labelledby="survey-title">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 id="survey-title" className="text-3xl font-extrabold">Sinh viên ULIS gặp tin giả ra sao?</h2>
-            <p className="mt-2 text-slate-600">Khảo sát của Nhóm 40 tại ULIS gồm 74 câu trả lời.</p>
-            <dl className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {surveyStats.map(({ value, label }) => (
-                <div key={label} className="flex flex-col-reverse justify-end gap-2 border-t-2 border-brand-primary bg-white p-4">
-                  <dt className="text-sm leading-relaxed text-slate-700">{label}</dt>
-                  <dd className="text-3xl font-extrabold text-brand-strong sm:text-4xl">{value}</dd>
+                <div
+                  key={label}
+                  className="flex flex-col-reverse justify-end gap-2 border-t-4 border-[#E11D48] bg-white p-6 border-x border-b border-slate-200"
+                >
+                  <dt className="text-sm font-medium leading-relaxed text-[#1E293B]">{label}</dt>
+                  <dd className="text-4xl sm:text-5xl font-black tracking-tight text-[#E11D48] leading-none">
+                    {value}
+                  </dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        <section className="py-14 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        {/* 3. Mục tiêu & Sản phẩm dự kiến (Không có Timeline) */}
+        <section className="py-16 md:py-20 bg-white border-b border-slate-200" aria-labelledby="goals-title">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-14">
             <div>
-              <h2 className="mb-4 text-3xl font-extrabold">Sản phẩm dự kiến</h2>
-              <dl className="divide-y divide-brand-line border-y border-brand-line">
-                {plannedProducts.map(({ title, description }) => (
-                  <div className="py-4" key={title}>
-                    <dt className="font-bold">{title}</dt><dd className="mt-1 text-sm leading-relaxed text-slate-600">{description}</dd>
-                  </div>
+              <h2 id="goals-title" className="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mb-6">
+                Mục tiêu cốt lõi của dự án
+              </h2>
+              <div className="grid gap-5 md:grid-cols-3">
+                {projectGoals.map(({ title, description }, idx) => (
+                  <article key={title} className="border border-slate-200 bg-[#FAFAFA] p-6">
+                    <span className="block text-xl font-black text-[#E11D48] mb-2">0{idx + 1}</span>
+                    <h3 className="text-base font-bold text-[#1E293B] mb-2">{title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+                  </article>
                 ))}
-              </dl>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                Dự án hướng đến sinh viên, người dùng Internet, nhà báo, cơ quan truyền thông, doanh nghiệp, nhà nghiên cứu và tổ chức phi chính phủ.
-              </p>
+              </div>
             </div>
+
             <div>
-              <h2 className="text-3xl font-extrabold">Kế hoạch triển khai</h2>
-              <p className="mb-4 mt-2 text-sm text-slate-600">Thời gian dự kiến từ {project.period}.</p>
-              <ol className="divide-y divide-brand-line border-y border-brand-line">
-                {projectMilestones.map(({ date, label }) => (
-                  <li className="py-3" key={date}>
-                    <span className="block text-sm font-bold text-brand-strong">{date}</span>
-                    <span className="text-sm leading-relaxed text-slate-700">{label}</span>
-                  </li>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mb-6">
+                Sản phẩm &amp; Giải pháp dự kiến
+              </h2>
+              <div className="grid gap-5 md:grid-cols-3">
+                {plannedProducts.map(({ title, description }) => (
+                  <article key={title} className="border border-slate-200 bg-[#FFF0F3]/60 p-6">
+                    <h3 className="text-base font-bold text-[#1E293B] mb-2">{title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+                  </article>
                 ))}
-              </ol>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* 4. Con người & Cam kết (Team + CTA) */}
         <TeamSection />
+
+        <section className="py-14 bg-[#FFF0F3] border-t border-[#E11D48]/20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
+            <blockquote className="text-lg sm:text-2xl font-bold text-[#1E293B] leading-relaxed mb-4">
+              “Mỗi sinh viên biết kiểm chứng một thông tin trước khi chia sẻ là một lá chắn vững chắc cho cộng đồng mạng
+              an toàn hơn.”
+            </blockquote>
+            <p className="text-sm font-semibold text-[#E11D48] mb-7">
+              {project.contact.name} — {project.contact.role}, {project.group} (ULIS)
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/#participate" className="brand-button">
+                Đăng ký tham gia hoạt động →
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-[#1E293B] bg-white border border-slate-300 hover:border-[#E11D48] hover:text-[#E11D48] transition"
+              >
+                Liên hệ với nhóm
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
+
       <Footer />
     </main>
   );

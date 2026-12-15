@@ -1,16 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Brand({ onDark = false }: { onDark?: boolean }) {
+interface BrandProps {
+  onDark?: boolean;
+  iconOnly?: boolean;
+}
+
+export default function Brand({ onDark = false, iconOnly = false }: BrandProps) {
+  const src = iconOnly
+    ? "/img/logo/logo-nonbgr.png"
+    : onDark
+      ? "/img/logo/logo-dark-nonbgr.png"
+      : "/img/logo/logo-light-nonbgr.png";
+
   return (
-    <Link href="/" className="inline-flex min-w-0 items-center" aria-label="INFO SHIELD Trang chủ">
+    <Link href="/" className="inline-flex min-w-0 items-center shrink-0" aria-label="INFO SHIELD Trang chủ">
       <Image
-        src={onDark ? "/img/info-shield-logo-dark.png" : "/img/info-shield-logo-light.png"}
-        alt=""
-        width={1024}
-        height={256}
+        src={src}
+        alt="INFO SHIELD"
+        width={iconOnly ? 160 : 512}
+        height={160}
         unoptimized
-        className={onDark ? "h-auto w-44" : "h-auto w-28 min-[360px]:w-36 sm:w-40 lg:w-44"}
+        className={
+          iconOnly
+            ? "h-12 w-12 object-contain"
+            : onDark
+              ? "h-14 sm:h-16 w-auto max-w-[240px] object-contain"
+              : "h-12 sm:h-14 w-auto max-w-[220px] object-contain"
+        }
       />
     </Link>
   );
