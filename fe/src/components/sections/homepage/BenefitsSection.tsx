@@ -4,28 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-const PURPOSES = [
-  {
-    num: "01",
-    title: "Cộng đồng thông tin chuẩn xác",
-    desc: "Xây dựng không gian mở giúp sinh viên và người dùng phân biệt rõ ràng giữa tin thật và tin giả.",
-  },
-  {
-    num: "02",
-    title: "Nâng cao tư duy phản biện",
-    desc: "Trang bị kiến thức, kỹ năng kiểm chứng nguồn tin trước khi tin tưởng hoặc nhấn nút chia sẻ.",
-  },
-  {
-    num: "03",
-    title: "Cảnh báo sớm lừa đảo & AI",
-    desc: "Nhận diện kịp thời các chiêu trò giả mạo cơ quan, học bổng và video/ảnh Deepfake.",
-  },
-  {
-    num: "04",
-    title: "Kết nối chuyên gia & công nghệ",
-    desc: "Phối hợp cùng chuyên gia báo chí, công nghệ phát triển công cụ Check AI phát hiện tin giả.",
-  },
-];
+import { project, projectGoals } from "@/data/project";
 
 export default function BenefitsSection() {
   return (
@@ -44,15 +23,11 @@ export default function BenefitsSection() {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-4">
-              <strong className="text-brand-navy">Info Shield</strong> là dự án cộng đồng phòng chống tin giả và bảo
-              vệ an toàn thông tin số, ra đời để đồng hành cùng sinh viên và người dùng trước làn sóng thông tin sai
-              lệch trên mạng xã hội.
+              <strong className="text-brand-navy">INFO SHIELD</strong> là dự án cộng đồng của {project.group} tại {project.institution}, với sinh viên là đối tượng ưu tiên.
             </p>
 
             <p className="text-base text-slate-600 leading-relaxed mb-7">
-              Với phương châm{" "}
-              <span className="font-bold text-brand-primary">“Bảo vệ niềm tin bằng sự thật”</span>, chúng tôi không chỉ
-              cảnh báo mà còn trao quyền để mỗi cá nhân tự tin kiểm chứng thông tin mỗi ngày.
+              Dự án tập trung nâng cao nhận thức, rèn kỹ năng kiểm chứng và xây dựng cộng đồng chia sẻ thông tin chính xác.
             </p>
 
             <Link
@@ -80,23 +55,20 @@ export default function BenefitsSection() {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PURPOSES.map((item, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {projectGoals.map((item, idx) => (
             <motion.article
-              key={item.num}
+              key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               className="group bg-brand-rose hover:bg-white border border-brand-line hover:border-brand-primary/50 p-6 transition-all"
             >
-              <span className="inline-block text-2xl font-extrabold text-brand-primary mb-3">
-                {item.num}
-              </span>
               <h3 className="text-base font-bold text-brand-navy mb-2 group-hover:text-brand-primary transition-colors">
                 {item.title}
               </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+              <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
             </motion.article>
           ))}
         </div>

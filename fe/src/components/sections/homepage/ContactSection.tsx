@@ -1,15 +1,16 @@
 import React from "react";
 import Link from "next/link";
+import { project } from "@/data/project";
 
 export default function ContactSection() {
+  const { address, contact, group, institution } = project;
   return (
     <section id="contact" className="py-14 md:py-20 bg-brand-rose">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-10">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy">Liên hệ Info Shield</h1>
           <p className="mt-3 text-slate-600">
-            Thông tin liên hệ chính thức và giới thiệu đội ngũ thực hiện dự án Info Shield tại Trường Đại học Ngoại ngữ
-            – ĐHQGHN (ULIS).
+            Đầu mối liên hệ và địa điểm thực hiện dự án INFO SHIELD tại {institution}.
           </p>
         </div>
 
@@ -19,24 +20,26 @@ export default function ContactSection() {
             <div>
               <h2 className="text-xl font-bold text-brand-navy mb-2">Đội ngũ thực hiện Info Shield</h2>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                Dự án được xây dựng và vận hành bởi nhóm 7 sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS) với mong
-                muốn lan tỏa kỹ năng nhận diện tin giả và bảo vệ niềm tin số trong cộng đồng sinh viên.
+                Đề xuất do bảy sinh viên {group} thực hiện tại {institution}.
               </p>
 
               <div className="space-y-2 text-sm text-slate-700 border-t border-slate-200 pt-4">
                 <p>
-                  <strong className="text-brand-navy">Địa chỉ:</strong> Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội
+                  <strong className="text-brand-navy">Người liên hệ:</strong> {contact.name} · {contact.role}
+                </p>
+                <p>
+                  <strong className="text-brand-navy">Địa chỉ:</strong> {address}
                 </p>
                 <p>
                   <strong className="text-brand-navy">Điện thoại:</strong>{" "}
-                  <a href="tel:0972927353" className="text-brand-primary font-semibold hover:underline">
-                    0972927353
+                  <a href={"tel:" + contact.phone} className="text-brand-primary font-semibold hover:underline">
+                    {contact.phone}
                   </a>
                 </p>
                 <p>
                   <strong className="text-brand-navy">Email:</strong>{" "}
-                  <a href="mailto:quanghuynh.vqh@gmail.com" className="text-brand-primary font-semibold hover:underline">
-                    quanghuynh.vqh@gmail.com
+                  <a href={"mailto:" + contact.email} className="text-brand-primary font-semibold hover:underline">
+                    {contact.email}
                   </a>
                 </p>
               </div>
@@ -74,16 +77,16 @@ export default function ContactSection() {
                 >
                   Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS)
                 </a>
-                <p className="text-xs text-slate-600 mt-1">Địa chỉ: Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội</p>
+                <p className="text-xs text-slate-600 mt-1">Địa chỉ: {address}</p>
               </div>
 
               <div className="sm:text-right shrink-0">
-                <span className="block text-xs font-semibold text-slate-500">Số điện thoại hỗ trợ</span>
+                <span className="block text-xs font-semibold text-slate-500">Điện thoại đầu mối dự án</span>
                 <a
-                  href="tel:0972927353"
+                  href={"tel:" + contact.phone}
                   className="text-lg font-extrabold text-brand-navy hover:text-brand-primary transition"
                 >
-                  0972927353
+                  {contact.phone}
                 </a>
               </div>
             </div>

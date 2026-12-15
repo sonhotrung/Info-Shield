@@ -15,8 +15,7 @@ export default function MembersPage() {
               Thành viên Info Shield
             </h1>
             <p className="mt-3 text-slate-600 max-w-2xl">
-              Danh sách 7 thành viên thực hiện dự án cộng đồng phòng chống tin giả Info Shield tại Trường Đại học Ngoại
-              ngữ – ĐHQGHN (ULIS).
+              Danh sách 7 thành viên Nhóm 40 - FLF1007 thực hiện đề xuất INFO SHIELD tại Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS).
             </p>
           </div>
         </section>
@@ -36,7 +35,8 @@ export default function MembersPage() {
                   </div>
                   <div className="p-5">
                     <h2 className="text-base font-bold text-brand-navy">{member.name}</h2>
-                    <p className="text-sm text-slate-600 mt-1">MSSV: {member.mssv}</p>
+                    <p className="mt-1 text-sm font-semibold text-brand-strong">{member.role}</p>
+                    <p className="text-sm text-slate-600">MSSV: {member.mssv}</p>
                   </div>
                 </article>
               ))}
@@ -58,7 +58,8 @@ export default function MembersPage() {
                   </div>
                   <div className="p-5">
                     <h2 className="text-base font-bold text-brand-navy">{member.name}</h2>
-                    <p className="text-sm text-slate-600 mt-1">MSSV: {member.mssv}</p>
+                    <p className="mt-1 text-sm font-semibold text-brand-strong">{member.role}</p>
+                    <p className="text-sm text-slate-600">MSSV: {member.mssv}</p>
                   </div>
                 </article>
               ))}

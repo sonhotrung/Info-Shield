@@ -11,7 +11,7 @@ const SLIDES = [
     label: "INFO SHIELD –",
     title: "Bảo vệ niềm tin",
     accent: "bằng sự thật",
-    lead: "Khám phá hành trình, sứ mệnh và đội ngũ sinh viên ULIS đứng sau lá chắn cộng đồng phòng chống tin giả trên không gian mạng.",
+    lead: "INFO SHIELD là dự án cộng đồng chia sẻ thông tin và phòng chống tin giả của Nhóm 40 - FLF1007 tại ULIS.",
     action: "Tìm hiểu Về chúng tôi →",
     href: "/about",
     // Ludovic Delot — https://www.pexels.com/photo/16420473/
@@ -19,20 +19,20 @@ const SLIDES = [
     position: "53% 46%",
   },
   {
-    title: "Cập nhật tin giả &",
-    accent: "Sàng lọc nhanh với Check AI",
-    lead: "Theo dõi các cảnh báo lừa đảo học bổng, Deepfake AI mới nhất và thử ngay công cụ phân tích độ tin cậy chỉ trong vài giây.",
-    action: "Xem Tin tức & Cảnh báo →",
+    title: "Nhận diện tin giả",
+    accent: "và học cách kiểm chứng",
+    lead: "Xem lịch nội dung về tuyển dụng giả, học bổng ảo, Deepfake và công cụ xác minh thông tin.",
+    action: "Xem kế hoạch bài viết →",
     href: "/news",
     // Chuot Anhls — https://www.pexels.com/photo/20881325/
     image: "/img/hero-slide-2.webp",
     position: "60% 54%",
   },
   {
-    title: "Cộng đồng nói gì",
-    accent: "về Info Shield?",
-    lead: "Lắng nghe chia sẻ thực tế từ sinh viên đã trải nghiệm nền tảng và gửi đánh giá của riêng bạn để giúp chúng tôi hoàn thiện hơn.",
-    action: "Xem & Gửi Đánh giá →",
+    title: "Đóng góp ý kiến",
+    accent: "cùng INFO SHIELD",
+    lead: "Góp ý về nội dung, hoạt động và công cụ dự kiến để nhóm hoàn thiện bản thử nghiệm.",
+    action: "Xem biểu mẫu góp ý →",
     href: "/rate",
     // George Pak — https://www.pexels.com/photo/7972533/
     image: "/img/hero-slide-3.webp",
@@ -41,7 +41,7 @@ const SLIDES = [
   {
     title: "Liên hệ & Đồng hành",
     accent: "cùng Info Shield",
-    lead: "Gửi email trực tiếp, xem bản đồ văn phòng tại Đại học Ngoại ngữ – ĐHQGHN (ULIS) hoặc liên hệ hotline hỗ trợ 24/7.",
+    lead: "Xem thông tin liên hệ của Nhóm 40 và địa điểm thực hiện dự án tại Trường Đại học Ngoại ngữ - ĐHQGHN.",
     action: "Đi tới Liên hệ →",
     href: "/contact",
     // Vlada Karpovich — https://www.pexels.com/photo/8368049/
