@@ -124,9 +124,9 @@ export default function NewsSection({ fullPlan = false }: { fullPlan?: boolean }
               <TopicDate topic={selected} />
               <h3 id="topic-title" className="my-3 text-2xl font-extrabold">{selected.title}</h3>
               <p className="leading-relaxed text-slate-600">{selected.summary}</p>
-              {selected.href && (
-                <Link href={selected.href} onClick={() => dialog.current?.close()} className="brand-button mt-5">
-                  {selected.id === "workshop" ? "Xem thông tin workshop →" : "Tìm hiểu về dự án →"}
+              {selected.link && (
+                <Link href={selected.link.href} onClick={() => dialog.current?.close()} className="brand-button mt-5">
+                  {selected.link.label}
                 </Link>
               )}
             </>
