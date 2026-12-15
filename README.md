@@ -37,7 +37,8 @@ Tạo hai dự án Vercel trong cùng một team. Đặt Root Directory mặc đ
 
 | Cấu hình trong GitHub Actions | Giá trị |
 | --- | --- |
-| Secret `VERCEL_TOKEN` | Access token có quyền triển khai trong team Vercel |
+| Secret `VERCEL_FRONTEND_TOKEN` | Access token chỉ có quyền trong dự án frontend Vercel |
+| Secret `VERCEL_BACKEND_TOKEN` | Access token chỉ có quyền trong dự án backend Vercel |
 | Variable `VERCEL_ORG_ID` | Team ID của Vercel |
 | Variable `VERCEL_FRONTEND_PROJECT_ID` | Project ID của frontend Next.js |
 | Variable `VERCEL_BACKEND_PROJECT_ID` | Project ID của backend Node.js |
