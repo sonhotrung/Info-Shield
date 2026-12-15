@@ -97,7 +97,15 @@
 }
 
 .panel .leadTitle {
-  font-size: clamp(2.7rem, 5.9vw, 5.35rem);
+  font-size: clamp(2.25rem, 4.25vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -.048em;
+}
+
+.sloganLine { display: block; }
+
+.leadTitle .accent {
+  margin-top: .16em;
 }
 
 .brandLabel {
@@ -198,7 +206,8 @@
   .inner { display: block; min-height: 0; padding-block: var(--photo-depth) 1.75rem; }
   .copy { width: 100%; }
   .panel h1 { font-size: clamp(1.95rem, 8vw, 3.35rem); margin-bottom: .85rem; }
-  .panel .leadTitle { font-size: clamp(2.25rem, 8.7vw, 3.55rem); }
+  .panel .leadTitle { font-size: clamp(1.68rem, 7.35vw, 3.05rem); }
+  .leadTitle .accent { font-size: .94em; }
   .brandLabel { margin-bottom: .65rem; }
   .panel p { margin-bottom: 1rem; }
   .controls { position: static; width: max-content; margin-top: 1rem; box-shadow: none; transform: none; }

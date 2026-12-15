@@ -8,9 +8,10 @@ import styles from "./HeroSection.module.css";
 
 const SLIDES = [
   {
-    label: "INFO SHIELD –",
-    title: "Bảo vệ niềm tin",
-    accent: "bằng sự thật",
+    label: '"INFO SHIELD"',
+    title: "CỘNG ĐỒNG",
+    subline: "CHIA SẺ THÔNG TIN",
+    accent: "- PHÒNG CHỐNG TIN GIẢ",
     lead: "INFO SHIELD là dự án cộng đồng chia sẻ thông tin và phòng chống tin giả của Nhóm 40 - FLF1007 tại ULIS.",
     action: "Tìm hiểu Về chúng tôi →",
     href: "/about",
@@ -152,7 +153,10 @@ export default function HeroSection() {
               >
                 <h1 className={slide.label ? styles.leadTitle : undefined}>
                   {slide.label && <span className={styles.brandLabel}>{slide.label} </span>}
-                  {slide.title} <span className={styles.accent}>{slide.accent}</span>
+                  {slide.title}
+                  {slide.subline && <span className={styles.sloganLine}>{" "}{slide.subline}</span>}
+                  {" "}
+                  <span className={styles.accent}>{slide.accent}</span>
                 </h1>
                 <p>{slide.lead}</p>
                 <Link href={slide.href} className="brand-button">{slide.action}</Link>
@@ -168,7 +172,7 @@ export default function HeroSection() {
                 key={slide.image}
                 type="button"
                 className={styles.dot}
-                aria-label={`Chuyển đến slide ${i + 1}: ${[slide.label, slide.title, slide.accent].filter(Boolean).join(" ")}`}
+                aria-label={`Chuyển đến slide ${i + 1}: ${[slide.label, slide.title, slide.subline, slide.accent].filter(Boolean).join(" ")}`}
                 aria-controls={`hero-slide-${i + 1}`}
                 aria-pressed={index === i}
                 onClick={() => selectSlide(i)}

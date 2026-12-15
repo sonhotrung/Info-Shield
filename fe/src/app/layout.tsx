@@ -11,7 +11,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   title: "Info Shield | Bảo vệ niềm tin bằng sự thật",
-  icons: { icon: "/img/info-shield-mark.png" },
+  icons: { icon: "/img/info-shield-mark.png?v=2" },
   description:
     "INFO SHIELD - Cộng đồng chia sẻ thông tin, phòng chống tin giả và rèn kỹ năng kiểm chứng cho sinh viên. Dự án của Nhóm 40 - FLF1007 tại ULIS.",
 };
