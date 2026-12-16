@@ -35,7 +35,7 @@ export default function NewsSection() {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
             Bản tin &amp; Video phòng chống tin giả
           </h2>
-          <Link href="/news" className="text-sm font-bold text-[#E11D48] hover:underline shrink-0">
+          <Link href="/news" className="brand-button shrink-0">
             Xem tất cả 50 bài báo &amp; 30 video →
           </Link>
         </div>
@@ -136,7 +136,7 @@ export default function NewsSection() {
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E293B]">
               Video cảnh báo &amp; Phóng sự an toàn thông tin
             </h3>
-            <Link href="/news" className="text-sm font-bold text-[#E11D48] hover:underline shrink-0">
+            <Link href="/news" className="brand-button shrink-0">
               Xem đủ 30 video →
             </Link>
           </div>
