@@ -96,11 +96,8 @@ export default function AboutPage() {
               <Link href="/#participate" className="brand-button">
                 Đăng ký tham gia hoạt động →
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-[#1E293B] bg-white border border-slate-300 hover:border-[#E11D48] hover:text-[#E11D48] transition"
-              >
-                Liên hệ với nhóm
+              <Link href="/contact" className="brand-button">
+                Liên hệ với nhóm →
               </Link>
             </div>
           </div>

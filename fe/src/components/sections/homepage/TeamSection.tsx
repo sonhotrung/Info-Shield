@@ -64,7 +64,7 @@ export default function TeamSection() {
               Bảy sinh viên Nhóm 40 - FLF1007 thực hiện đề xuất INFO SHIELD tại Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS).
             </p>
           </div>
-          <Link href="/members" className="text-sm font-bold text-brand-primary hover:underline shrink-0">
+          <Link href="/members" className="brand-button shrink-0">
             Xem trang Thành viên →
           </Link>
         </div>
