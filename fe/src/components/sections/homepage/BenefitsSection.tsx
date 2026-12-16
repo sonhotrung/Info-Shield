@@ -39,7 +39,7 @@ export default function BenefitsSection() {
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-sm font-extrabold text-[#1E293B] hover:text-[#E11D48] border-b-2 border-[#E11D48] pb-1 transition-colors"
+              className="brand-button"
             >
               Khám phá câu chuyện của chúng tôi →
             </Link>

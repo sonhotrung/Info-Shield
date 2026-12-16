@@ -21,7 +21,7 @@ const SLIDES: SlideItem[] = [
     id: 1,
     brand: "INFO SHIELD",
     title: "CỘNG ĐỒNG CHIA SẺ THÔNG TIN",
-    accent: "PHÒNG CHỐNG TIN GIẢ",
+    accent: "- PHÒNG CHỐNG TIN GIẢ",
     lead: "INFO SHIELD là dự án cộng đồng chia sẻ thông tin và phòng chống tin giả của Nhóm 40 - FLF1007 tại ULIS.",
     action: "Tìm hiểu Về chúng tôi",
     href: "/about",
@@ -30,20 +30,20 @@ const SLIDES: SlideItem[] = [
   },
   {
     id: 2,
-    title: "Nhận diện tin giả",
-    accent: "và học cách kiểm chứng",
-    lead: "Xem lịch nội dung về tuyển dụng giả, học bổng ảo, Deepfake và công cụ xác minh thông tin.",
-    action: "Xem kế hoạch bài viết",
+    title: "Cập nhật Tin tức & Cảnh báo",
+    accent: "Phòng chống tin giả & Deepfake",
+    lead: "Khám phá kho 50 bài báo chính thống từ VTV, Tuổi Trẻ, Báo Chính phủ cùng 30 video cảnh báo an toàn thông tin.",
+    action: "Xem Tin tức & Video",
     href: "/news",
     image: "/img/hero-slides/2.png",
     position: "60% 54%",
   },
   {
     id: 3,
-    title: "Đóng góp ý kiến",
-    accent: "cùng INFO SHIELD",
-    lead: "Góp ý về nội dung, hoạt động và công cụ dự kiến để nhóm hoàn thiện bản thử nghiệm.",
-    action: "Xem biểu mẫu góp ý",
+    title: "Góp ý & Đánh giá",
+    accent: "Cùng hoàn thiện INFO SHIELD",
+    lead: "Gửi góp ý cải thiện trải nghiệm hoặc để lại bình luận công khai chia sẻ cảm nhận của bạn với cộng đồng ULIS.",
+    action: "Gửi góp ý & Bình luận",
     href: "/rate",
     image: "/img/hero-slides/3.png",
     position: "51% 63%",
@@ -51,8 +51,8 @@ const SLIDES: SlideItem[] = [
   {
     id: 4,
     title: "Liên hệ & Đồng hành",
-    accent: "cùng Info Shield",
-    lead: "Xem thông tin liên hệ của Nhóm 40 và địa điểm thực hiện dự án tại Trường Đại học Ngoại ngữ - ĐHQGHN.",
+    accent: "Cùng Nhóm 40 - INFO SHIELD",
+    lead: "Kết nối trực tiếp với nhóm thực hiện dự án tại Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS).",
     action: "Đi tới Liên hệ",
     href: "/contact",
     image: "/img/hero-slides/4.png",
@@ -159,13 +159,13 @@ export default function HeroSection() {
             />
 
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 sm:px-6 evb-hero-caption pointer-events-none">
-              <div className="pointer-events-auto flex flex-col items-center max-w-4xl mx-auto">
+              <div className="pointer-events-auto flex flex-col items-center max-w-5xl mx-auto">
                 {slide.brand && (
                   <span
-                    className="font-black tracking-[0.22em] uppercase text-[#FB7185] mb-3"
+                    className="font-black tracking-[0.16em] uppercase bg-gradient-to-r from-[#FFF0F3] via-[#FB7185] to-[#E11D48] bg-clip-text text-transparent mb-3 pb-2 border-b-2 border-[#E11D48]"
                     style={{
-                      fontSize: "clamp(1.75rem, 4.2vw, 3.25rem)",
-                      textShadow: "0 4px 16px rgba(0,0,0,0.85)",
+                      fontSize: "clamp(2.25rem, 5vw, 4rem)",
+                      filter: "drop-shadow(0 6px 20px rgba(0,0,0,0.75))",
                     }}
                   >
                     {slide.brand}
@@ -173,9 +173,9 @@ export default function HeroSection() {
                 )}
 
                 <h1
-                  className="font-extrabold uppercase tracking-tight leading-tight text-[#FAFAFA] mb-4"
+                  className="font-extrabold uppercase tracking-tight leading-snug text-[#FAFAFA] mb-4"
                   style={{
-                    fontSize: "clamp(28px, 4.8vw, 62px)",
+                    fontSize: "clamp(22px, 3.4vw, 44px)",
                     textShadow: "0 5px 22px rgba(0,0,0,0.9)",
                   }}
                 >
@@ -195,10 +195,9 @@ export default function HeroSection() {
 
                 <Link
                   href={slide.href}
-                  className="group relative inline-flex items-center justify-center px-10 py-3.5 overflow-hidden border border-[#FFF0F3] bg-transparent transition-all duration-300 hover:border-[#E11D48] hover:shadow-[0_0_28px_rgba(225,29,72,0.45)]"
+                  className="inline-flex items-center justify-center px-10 py-3.5 bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold uppercase tracking-[0.18em] text-xs sm:text-sm transition shadow-lg"
                 >
-                  <span className="absolute inset-0 h-full w-full translate-y-full bg-[#E11D48] transition-transform duration-500 ease-out group-hover:translate-y-0" />
-                  <span className="relative z-10 flex items-center font-bold uppercase tracking-[0.18em] text-[#FFF0F3] transition-colors duration-300 group-hover:text-white text-xs sm:text-sm">
+                  <span className="flex items-center">
                     {slide.action}
                     <ArrowIcon />
                   </span>
